@@ -41,6 +41,33 @@ make -C build/ install
 
 Then edit "~/.config/yatbfw.json" to configure your taskbar.
 
+### Build steps explanation
+
+Configure CMake build system in project root:
+
+```
+cmake -DCMAKE_INSTALL_PREFIX=$HOME -DCMAKE_BUILD_TYPE=Release -S ./ -B build/
+```
+
+- default prefix is `/usr/local`, but you may choose `$HOME` to
+install for current user (*correct way to test projects*) or even `/usr` for
+final system-wide installation (**by package maintainers**)
+- remove `-DCMAKE_BUILD_TYPE=Release` for debug builds
+
+Compile:
+
+```
+make -C build/
+```
+**NOTE:** if this step succeeds, you can already run: `./build/yatbfw`)
+
+Install (optional):
+
+```
+make -C build/ install
+```
+**NOTE:** use `make install DESTDIR=tmp/` if you want to inspect tree
+
 ## Settings
 
 In the example folder you can find examples of how to configure it.
