@@ -35,13 +35,9 @@ Dependencies are:
 
 Then run these comands:
 ```
-mkdir build
-cd build
-cmake ..
-make
-sudo make install
+cmake -DCMAKE_INSTALL_PREFIX=$HOME -S ./ -B build/
+make -C build/ install
 ```
-This will install in `/usr/local`. To install in `/usr` use `cmake ..  -DCMAKE_INSTALL_PREFIX=/usr` instead.
 
 Then edit "~/.config/yatbfw.json" to configure your taskbar.
 
